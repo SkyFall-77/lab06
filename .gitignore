@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+secrets/
+backup/
+.tools/
+audit_reports/
+*.tar
+.env

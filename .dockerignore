@@ -1,0 +1,6 @@
+.git
+venv
+.venv
+secrets
+audit_reports
+__pycache__
