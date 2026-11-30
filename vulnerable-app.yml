@@ -1,0 +1,40 @@
+# Намеренно небезопасный стенд для отдельной учебной Kali VM.
+# Адаптация geminishkv/course_labs; изменения: docs/changes.md.
+services:
+  vulnerable-web:
+    image: nginx:latest
+    privileged: true
+    network_mode: host
+    pid: host
+    user: "0:0"
+    restart: "no"
+    environment:
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin123
+      DB_HOST: 127.0.0.1
+      DB_USER: root
+      DB_PASSWORD: root
+      FLAG: "FLAG{HARDCODED_SECRET_IN_ENV}"
+    volumes:
+      - /:/hostroot:rw
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./backup:/var/backups:rw
+      - ./config/nginx-vulnerable.conf:/etc/nginx/nginx.conf:rw
+    cap_add: [ALL]
+    security_opt: ["apparmor:unconfined", "seccomp:unconfined"]
+    logging:
+      driver: json-file
+      options: {max-size: "50m"}
+  debug-shell:
+    image: alpine:latest
+    privileged: true
+    network_mode: host
+    pid: host
+    user: "0:0"
+    environment:
+      SSH_PASSWORD: password
+    volumes: ["/:/hostroot:rw"]
+    command:
+      - /bin/sh
+      - -c
+      - apk add --no-cache openssh-server && ssh-keygen -A && echo 'root:password' | chpasswd && exec /usr/sbin/sshd -D -e -p 2222 -o PermitRootLogin=yes -o PasswordAuthentication=yes
