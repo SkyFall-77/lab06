@@ -202,4 +202,4 @@ gh pr create --repo SkyFall-77/lab06 --base main --head develop --title 'Лаб�
 
 PR: https://github.com/SkyFall-77/lab06/pulls
 
-Работа принимается после approve преподавателя.
+
